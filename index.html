@@ -14,45 +14,107 @@ header h1{color:#f4d36a}
 .card{background:white;padding:20px;border-radius:17px;margin-bottom:15px;box-shadow:0 3px 12px #0000000c}
 .balance{text-align:center;background:#fff8df;border:1px solid #efd98a}
 .number{font-size:30px;font-weight:bold}
+input{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
 button{width:100%;padding:15px;border:0;border-radius:12px;background:#176b40;color:white;font-size:17px;margin-top:10px}
-button:disabled{background:#999}
 .secondary{background:#b38b25}
 .note{font-size:13px;color:#777;line-height:1.7}
+.hidden{display:none}
 footer{text-align:center;color:#888;padding:20px}
 </style>
 </head>
 <body>
+
 <header>
 <h1>💰 اربح وشاهد</h1>
 <p>شاهد الإعلانات واجمع المكافآت</p>
 </header>
+
 <div class="container">
+
+<div class="card" id="auth">
+<h3>👤 أهلاً بك في اربح وشاهد</h3>
+
+<div id="register">
+<h3>إنشاء حساب جديد</h3>
+<input id="name" placeholder="الاسم الكامل">
+<input id="phone" type="tel" placeholder="رقم الهاتف">
+<input id="password" type="password" placeholder="كلمة المرور">
+<button onclick="register()">إنشاء حساب</button>
+<p class="note">لديك حساب بالفعل؟</p>
+<button class="secondary" onclick="showLogin()">تسجيل الدخول</button>
+</div>
+
+<div id="login" class="hidden">
+<h3>تسجيل الدخول</h3>
+<input id="loginPhone" type="tel" placeholder="رقم الهاتف">
+<input id="loginPassword" type="password" placeholder="كلمة المرور">
+<button onclick="login()">دخول</button>
+<button class="secondary" onclick="showRegister()">إنشاء حساب جديد</button>
+</div>
+<p id="message" class="note"></p>
+</div>
+
+<div id="account" class="hidden">
+
+<div class="card">
+<h3>مرحباً بك 👋</h3>
+<p id="welcome"></p>
+<button class="secondary" onclick="logout()">تسجيل الخروج</button>
+</div>
+
 <div class="card balance">
 <p>رصيدك الحالي</p>
 <div class="number">0.00</div>
 <p>USDT</p>
 </div>
+
 <div class="card">
 <h3>🎬 مشاهدة إعلانات الفيديو</h3>
 <p>شاهد الإعلانات المؤهلة واجمع المكافآت.</p>
 <button disabled>الإعلانات قيد التجهيز</button>
 <p class="note">سيتم تفعيل المشاهدة بعد ربط شبكة إعلانية حقيقية.</p>
 </div>
+
 <div class="card">
 <h3>👥 دعوة الأصدقاء</h3>
 <p>قريباً ستتمكن من دعوة أصدقائك.</p>
 <button disabled class="secondary">دعوة الأصدقاء</button>
 </div>
+
 <div class="card">
 <h3>💳 سحب الأرباح</h3>
-<p>الحد الأدنى المستهدف للسحب: 5 USDT</p>
-<button disabled>طلب السحب غير متاح حالياً</button>
+<p>الحد الأدنى للسحب: 5 USDT</p>
+<button disabled>السحب قيد التجهيز</button>
 </div>
-<div class="card">
-<h3>📌 تنبيه</h3>
-<p class="note">هذه نسخة تجريبية للواجهة فقط. لا توجد أرباح فعلية حتى الآن.</p>
+
 </div>
 </div>
+
 <footer>اربح وشاهد © 2026</footer>
+
+<script>
+function showLogin(){
+document.getElementById('register').classList.add('hidden');
+document.getElementById('login').classList.remove('hidden');
+document.getElementById('message').textContent='';
+}
+function showRegister(){
+document.getElementById('login').classList.add('hidden');
+document.getElementById('register').classList.remove('hidden');
+document.getElementById('message').textContent='';
+}
+function register(){
+document.getElementById('message').textContent=
+'هذه واجهة تجريبية. يلزم ربط خدمة تسجيل آمنة لإنشاء الحسابات وحفظها.';
+}
+function login(){
+document.getElementById('message').textContent=
+'تسجيل الدخول الحقيقي غير متاح حتى ربط قاعدة بيانات آمنة.';
+}
+function logout(){
+document.getElementById('account').classList.add('hidden');
+document.getElementById('auth').classList.remove('hidden');
+}
+</script>
 </body>
 </html>
